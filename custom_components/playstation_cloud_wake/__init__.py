@@ -27,6 +27,16 @@ class RuntimeData:
     consoles: list[Console]
 
 
+def _config_schema(config: dict[str, Any]) -> dict[str, Any]:
+    # Keep HA imports lazy so the PSN client can also be used independently.
+    from homeassistant.helpers import config_validation as cv
+
+    return cv.config_entry_only_config_schema(DOMAIN)(config)
+
+
+CONFIG_SCHEMA = _config_schema
+
+
 async def async_setup(hass: HomeAssistant, config: dict[str, Any]) -> bool:
     """Register a device-targeted action once, also when entries are unavailable."""
     import voluptuous as vol

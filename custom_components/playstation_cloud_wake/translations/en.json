@@ -35,7 +35,13 @@
   "services": {
     "wake_up": {
       "name": "Wake up",
-      "description": "Submit a PSN cloud wake command to the selected PS5 devices. Success does not confirm console power."
+      "description": "Submit a PSN cloud wake command to the selected PS5 devices. Success does not confirm console power.",
+      "fields": {
+        "device_id": {
+          "name": "PlayStation devices",
+          "description": "PS5 devices to wake up."
+        }
+      }
     }
   }
 }

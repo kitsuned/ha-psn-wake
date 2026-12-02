@@ -11,6 +11,7 @@ from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.service import async_get_all_descriptions
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.playstation_cloud_wake.const import (
@@ -55,15 +56,24 @@ async def test_setup_button_service_and_unload(hass, responses, entry_data):
     assert button.unique_id == f"{ACCOUNT}_{DUID}_wake_up"
     device = dr.async_get(hass).async_get(button.device_id)
     assert device.model == "PlayStation 5"
-    for service, data in [
-        ("button", {"entity_id": button.entity_id}),
-        (DOMAIN, {"device_id": device.id}),
+    descriptions = await async_get_all_descriptions(hass)
+    selector = descriptions[DOMAIN]["wake_up"]["fields"]["device_id"]["selector"]["device"]
+    assert selector["multiple"] is True
+    assert selector["filter"] == [{"integration": DOMAIN}]
+    for service, data, target in [
+        ("button", {"entity_id": button.entity_id}, None),
+        (DOMAIN, {"device_id": [device.id]}, None),
+        (DOMAIN, {}, {"device_id": device.id}),
     ]:
         responses.post(SESSIONS_URL, payload=CREATED)
         responses.post(COMMANDS_URL, payload={"commandId": "accepted"})
         responses.delete(f"{SESSIONS_URL}/{SID}/members/me", status=204)
         await hass.services.async_call(
-            service, "press" if service == "button" else "wake_up", data, blocking=True
+            service,
+            "press" if service == "button" else "wake_up",
+            data,
+            target=target,
+            blocking=True,
         )
     assert value.data["pending_sessions"] == {}
     diagnostics = await async_get_config_entry_diagnostics(hass, value)

@@ -52,7 +52,7 @@ select the console device in the **PSN Wake: Wake up** action:
 
 ```yaml
 action: playstation_cloud_wake.wake_up
-target:
+data:
   device_id: YOUR_DEVICE_ID
 ```
 
