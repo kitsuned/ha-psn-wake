@@ -1,0 +1,14 @@
+# Dependencies for the interactive HA frontend and its service-description imports.
+-r requirements-test.txt
+home-assistant-frontend==20260312.1
+hassil==3.5.0
+home-assistant-intents==2026.3.3
+PyTurboJPEG==1.8.0
+ha-ffmpeg==3.2.2
+pymicro-vad==1.0.1
+pyspeex-noise==1.0.2
+PyMetno==0.13.0
+radios==0.3.2
+gTTS==2.5.3
+mutagen==1.47.0
+pycountry==24.6.1

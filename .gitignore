@@ -1,0 +1,39 @@
+# Python environments, bytecode and packaging
+.venv*
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+
+# Test, lint and coverage output
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage*
+coverage.xml
+htmlcov/
+
+# Local credentials and Home Assistant runtime data
+.env
+.env.*
+!.env.example
+/.ha-test/
+/.ha-dev/
+/ha-config/
+.storage/
+.cloud/
+.HA_VERSION
+.ha_run.lock
+home-assistant.log*
+home-assistant_v2.db*
+secrets.yaml
+
+# Editor and OS artifacts
+.DS_Store
+*.swp
+*.swo

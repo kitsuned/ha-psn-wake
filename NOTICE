@@ -1,0 +1,43 @@
+PSN Wake
+Copyright (c) 2026 PSN Wake contributors
+Licensed under GNU AGPL version 3 only; see LICENSE.
+
+PSN request formats and OAuth behavior were studied in Chiaki / Chiaki-ng and
+Chiaki-ng-core (AGPL v3 with upstream OpenSSL licensing provisions).
+Attribution: Chiaki and Chiaki-ng contributors. Exact revisions and source paths
+are preserved in docs/protocol.md. This Python implementation does not link OpenSSL
+or incorporate their C/C++ streaming or hole-punching code.
+
+PlayStationSharp was studied as a historical protocol reference:
+MIT License, Copyright (c) 2021 grill2010.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Chiaki-lg was inspected as a behavioral reference. No license file was present
+at the inspected revision; no Chiaki-lg source code is copied into this project.
+Sony, PlayStation and PS5 are trademarks of their respective owners.
+This project is independent and is not affiliated with Sony.
+
+PlayStation brand images in custom_components/playstation_cloud_wake/brand/ are
+rasterized black and white variants of the Material Design Icons
+sony-playstation icon, copyright the Pictogrammers contributors, Apache-2.0.
+Source revision: 2424e748e0cc63ab7b9c095a099b9fe239b737c0
+https://github.com/Templarian/MaterialDesign/blob/2424e748e0cc63ab7b9c095a099b9fe239b737c0/svg/sony-playstation.svg
+The SVG source and Apache-2.0 license are included in docs/assets/.
+PlayStation logos remain the property of Sony Interactive Entertainment.

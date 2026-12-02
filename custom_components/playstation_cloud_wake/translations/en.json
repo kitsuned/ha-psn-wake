@@ -1,0 +1,41 @@
+{
+  "title": "PSN Wake",
+  "config": {
+    "step": {
+      "authorize": {
+        "title": "Sign in with Sony",
+        "description": "[Open the official Sony sign-in page]({authorization_url}). After signing in, copy the complete redirect URL from the address bar and paste it here. Do not enter your PSN password in Home Assistant.",
+        "data": {
+          "redirect_url": "Sony redirect URL"
+        }
+      }
+    },
+    "error": {
+      "invalid_redirect": "Paste the complete redirect URL from the link in this form, including code and state.",
+      "invalid_auth": "Sony rejected the credentials. Sign in again.",
+      "forbidden": "Sony denied access. Check the account and Remote Play permissions.",
+      "rate_limited": "PSN requested a pause. Wait before trying again.",
+      "cannot_connect": "Unable to complete the PSN request. Try again later.",
+      "no_consoles": "No PS5 with Remote Play enabled was found for this account."
+    },
+    "abort": {
+      "already_configured": "This PSN account is already configured.",
+      "reauth_successful": "Authorization updated.",
+      "reconfigure_successful": "Configuration updated.",
+      "wrong_account": "Sign in with the originally configured PSN account."
+    }
+  },
+  "entity": {
+    "button": {
+      "wake_up": {
+        "name": "Wake up"
+      }
+    }
+  },
+  "services": {
+    "wake_up": {
+      "name": "Wake up",
+      "description": "Submit a PSN cloud wake command to the selected PS5 devices. Success does not confirm console power."
+    }
+  }
+}

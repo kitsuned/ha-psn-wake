@@ -1,0 +1,41 @@
+{
+  "title": "PSN Wake",
+  "config": {
+    "step": {
+      "authorize": {
+        "title": "Вход через Sony",
+        "description": "[Откройте официальный сайт Sony]({authorization_url}). После входа скопируйте полный redirect URL из адресной строки и вставьте сюда. Не вводите пароль PSN в Home Assistant.",
+        "data": {
+          "redirect_url": "Redirect URL Sony"
+        }
+      }
+    },
+    "error": {
+      "invalid_redirect": "Вставьте полный redirect URL, полученный по ссылке из этой формы, включая code и state.",
+      "invalid_auth": "Sony отклонила авторизацию. Войдите заново.",
+      "forbidden": "Sony отказала в доступе. Проверьте аккаунт и разрешения Remote Play.",
+      "rate_limited": "PSN просит подождать. Повторите попытку позже.",
+      "cannot_connect": "Не удалось выполнить запрос PSN. Повторите попытку позже.",
+      "no_consoles": "Для этого аккаунта не найдена PS5 с включённым Remote Play."
+    },
+    "abort": {
+      "already_configured": "Этот аккаунт PSN уже настроен.",
+      "reauth_successful": "Авторизация обновлена.",
+      "reconfigure_successful": "Настройки обновлены.",
+      "wrong_account": "Войдите в исходный аккаунт PSN."
+    }
+  },
+  "entity": {
+    "button": {
+      "wake_up": {
+        "name": "Пробудить"
+      }
+    }
+  },
+  "services": {
+    "wake_up": {
+      "name": "Пробудить",
+      "description": "Отправляет облачную команду пробуждения выбранным PS5. Успех не подтверждает включение консоли."
+    }
+  }
+}

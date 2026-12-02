@@ -1,0 +1,27 @@
+[project]
+name = "playstation-cloud-wake"
+version = "0.1.0"
+description = "PSN Wake: wake your PS5 over the internet from Home Assistant"
+requires-python = ">=3.14.2"
+license = "AGPL-3.0-only"
+dependencies = ["aiohttp>=3.11"]
+
+[project.optional-dependencies]
+test = ["pytest-homeassistant-custom-component", "pytest-aiohttp", "aioresponses", "ruff", "mypy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.14"
+ignore_missing_imports = true
+check_untyped_defs = true

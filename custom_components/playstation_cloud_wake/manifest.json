@@ -1,0 +1,15 @@
+{
+  "domain": "playstation_cloud_wake",
+  "name": "PSN Wake",
+  "codeowners": [
+    "@kitsuned"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/kitsuned/ha-psn-wake",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/kitsuned/ha-psn-wake/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
